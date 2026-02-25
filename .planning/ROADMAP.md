@@ -29,7 +29,9 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Calling `/api/extract` more than the rate limit threshold from the same IP within the window returns a 429 response with a human-readable message
   4. The Instagram extraction logic lives in an isolated `lib/instagram/extract.ts` module behind a stable interface — changing `doc_id` or request headers requires editing only that file
   5. A large video file (50MB+) downloads to completion without a timeout error on the chosen deployment platform
-**Plans**: TBD
+**Plans**: 2 plans
+- [ ] 01-01-PLAN.md — Project scaffold, type contracts, and utilities (URL parser, rate limiter)
+- [ ] 01-02-PLAN.md — Instagram extraction module and API route handlers
 
 ### Phase 2: Core UI and Download Flow
 **Goal**: Users can paste any public Instagram URL, see a preview of the media, and download photos or videos at maximum quality — the complete end-to-end flow with typed error messages
@@ -73,7 +75,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Extraction Foundation | 0/TBD | Not started | - |
+| 1. Extraction Foundation | 0/2 | Planned | - |
 | 2. Core UI and Download Flow | 0/TBD | Not started | - |
 | 3. Polish and Differentiators | 0/TBD | Not started | - |
 | 4. Hardening and Launch | 0/TBD | Not started | - |
