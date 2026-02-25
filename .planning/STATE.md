@@ -10,27 +10,27 @@ See: .planning/PROJECT.md (updated 2026-02-25)
 ## Current Position
 
 Phase: 1 of 4 (Extraction Foundation)
-Plan: 0 of TBD in current phase
-Status: Ready to plan
-Last activity: 2026-02-25 — Roadmap created, ready for Phase 1 planning
+Plan: 1 of TBD in current phase
+Status: In progress
+Last activity: 2026-02-25 — Plan 01-01 complete: Next.js scaffold + foundation modules
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [█░░░░░░░░░] 10%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 0
-- Average duration: -
-- Total execution time: 0 hours
+- Total plans completed: 1
+- Average duration: 3 minutes
+- Total execution time: 3 minutes
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| - | - | - | - |
+| 01-extraction-foundation | 1 | 3 min | 3 min |
 
 **Recent Trend:**
-- Last 5 plans: -
+- Last 5 plans: 01-01 (3 min)
 - Trend: -
 
 *Updated after each plan completion*
@@ -47,19 +47,22 @@ Recent decisions affecting current work:
 - [Init]: Rate limiting per IP — no user accounts needed
 - [Research]: Extract Instagram media via custom GraphQL calls to /api/graphql — all npm scrapers are abandoned
 - [Research]: Separate /api/extract and /api/download routes — different timeout characteristics
-- [Research]: Vercel Hobby 10s timeout must be validated for video downloads in Phase 1 — may need Railway or Vercel Pro
+- [Research]: Vercel Hobby 10s timeout concern resolved — Fluid Compute gives Hobby users 300s (default since April 2025)
+- [01-01]: doc_id 10015901848480474 verified current at ahmedrangel/instagram-media-scraper (Feb 2026)
+- [01-01]: timestamp typed as number | null — GraphQL method does not return taken_at; null handling deferred to Plan 02
+- [01-01]: Rate limit default: 12 req/min (within user-approved 10-15 range)
 
 ### Pending Todos
 
-None yet.
+None.
 
 ### Blockers/Concerns
 
-- [Phase 1]: Current Instagram GraphQL `doc_id` value must be sourced immediately before starting extraction work — it rotates every 2-4 weeks, any research value may already be stale. Check `ahmedrangel/instagram-media-scraper` on GitHub at implementation time.
-- [Phase 1]: Vercel Hobby 10-second timeout may kill video downloads — must test empirically in Phase 1 before committing to deployment platform.
+- [Phase 1]: Vercel streaming download behavior under Vercel Fluid Compute needs empirical validation — test with 50MB+ video after Phase 1 API routes are deployed.
+- [Phase 1]: Instagram `doc_id` may rotate before Phase 1 is fully deployed — monitor `ahmedrangel/instagram-media-scraper` if extraction starts failing.
 
 ## Session Continuity
 
 Last session: 2026-02-25
-Stopped at: Roadmap created — 4 phases, 24/24 requirements mapped
-Resume file: None
+Stopped at: Completed 01-01-PLAN.md — Next.js scaffold, types, errors, URL parser, rate limiter
+Resume file: .planning/phases/01-extraction-foundation/01-01-SUMMARY.md

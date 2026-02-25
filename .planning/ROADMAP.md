@@ -75,7 +75,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Extraction Foundation | 0/2 | Planned | - |
+| 1. Extraction Foundation | 1/2 | In Progress|  |
 | 2. Core UI and Download Flow | 0/TBD | Not started | - |
 | 3. Polish and Differentiators | 0/TBD | Not started | - |
 | 4. Hardening and Launch | 0/TBD | Not started | - |
