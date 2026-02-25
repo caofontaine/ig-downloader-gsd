@@ -1,5 +1,5 @@
 ---
-status: complete
+status: diagnosed
 phase: 01-extraction-foundation
 source: [01-01-SUMMARY.md, 01-02-SUMMARY.md]
 started: 2026-02-25T23:50:00Z
@@ -49,6 +49,13 @@ skipped: 0
   reason: "User reported: Zod validation fails on __typename field — Instagram's API returns a typename not in the enum [GraphImage, GraphVideo, GraphSidecar]. The XdtShortcodeMediaSchema rejects the response."
   severity: blocker
   test: 2
-  artifacts: []
-  missing: []
-  debug_session: ""
+  root_cause: "Instagram's xdt_shortcode_media endpoint now returns XDT-prefixed typenames (XDTGraphImage, XDTGraphVideo, XDTGraphSidecar) instead of legacy Graph-prefixed values. Zod enum and normalizePost comparisons use the old values."
+  artifacts:
+    - path: "src/lib/instagram/types.ts"
+      issue: "Line 74: z.enum uses [GraphImage, GraphVideo, GraphSidecar] instead of [XDTGraphImage, XDTGraphVideo, XDTGraphSidecar]"
+    - path: "src/lib/instagram/extract.ts"
+      issue: "Lines 60, 62: normalizePost comparisons use GraphSidecar/GraphVideo instead of XDTGraphSidecar/XDTGraphVideo"
+  missing:
+    - "Update __typename enum to XDT-prefixed values in Zod schema"
+    - "Update normalizePost typename comparisons in extract.ts"
+  debug_session: ".planning/debug/zod-typename-validation-failure.md"
