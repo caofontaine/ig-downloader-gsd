@@ -1,0 +1,116 @@
+# Requirements: IG Downloader
+
+**Defined:** 2026-02-25
+**Core Value:** Users can paste any public Instagram post URL and download the media at maximum quality — quickly, reliably, and without ads or jank.
+
+## v1 Requirements
+
+Requirements for initial release. Each maps to roadmap phases.
+
+### Input
+
+- [ ] **INPT-01**: User can paste an Instagram post URL and initiate fetch
+- [ ] **INPT-02**: User can press Enter key to initiate fetching
+- [ ] **INPT-03**: App validates Instagram URL format client-side before server request
+- [ ] **INPT-04**: App supports post, video, Reels, and carousel URL formats
+
+### Preview
+
+- [ ] **PREV-01**: User sees photo thumbnail preview before downloading
+- [ ] **PREV-02**: User sees video preview before downloading
+- [ ] **PREV-03**: User sees all items in a carousel with individual previews
+
+### Download
+
+- [ ] **DWNL-01**: User can download a single photo at highest available quality
+- [ ] **DWNL-02**: User can download a single video at highest available quality
+- [ ] **DWNL-03**: User can download individual items from a carousel post
+- [ ] **DWNL-04**: User can download all carousel items at once
+- [ ] **DWNL-05**: Carousel "Download All" delivers a ZIP file containing all items
+- [ ] **DWNL-06**: Downloaded files follow naming convention: `username_timestamp.ext` for single items, `username_timestamp_x.ext` for carousel items, `username_date_shortcode.zip` for ZIP
+
+### Error Handling
+
+- [ ] **ERRH-01**: App shows clear message for invalid/malformed URLs
+- [ ] **ERRH-02**: App shows clear message when post is private
+- [ ] **ERRH-03**: App shows clear message when post is not found
+- [ ] **ERRH-04**: App shows clear message when rate limit is exceeded
+
+### Design
+
+- [ ] **DSGN-01**: App uses Instagram-inspired gradient branding (pinks/purples/oranges)
+- [ ] **DSGN-02**: App supports dark mode with theme toggle
+- [ ] **DSGN-03**: UI is clean and ad-free with minimal layout (input + button + results)
+- [ ] **DSGN-04**: App is mobile-responsive
+
+### Infrastructure
+
+- [ ] **INFR-01**: API is rate-limited per IP to prevent abuse
+- [ ] **INFR-02**: Downloads are server-proxied with streaming (not buffered)
+- [ ] **INFR-03**: App is deployed and publicly accessible
+
+## v2 Requirements
+
+Deferred to future release. Tracked but not in current roadmap.
+
+### Stories
+
+- **STOR-01**: User can download Instagram Stories from public profiles (requires authenticated session)
+
+### Advanced
+
+- **ADVN-01**: User can process multiple URLs in batch
+- **ADVN-02**: User can view download history in the browser
+- **ADVN-03**: Caption displayed alongside media preview
+
+## Out of Scope
+
+| Feature | Reason |
+|---------|--------|
+| Instagram Stories download | Requires authenticated session — deferred to v1.5/v2 |
+| Private post access | No Instagram login/auth flow in v1 |
+| Download history | Requires persistent storage or user accounts |
+| Mobile-native app | Web-first approach |
+| Batch URL processing | Rethinks rate limiting; increases abuse surface |
+| Shortcode-only input | Full URL is clear enough; shortcode detection adds edge cases |
+| User accounts / login | Not needed for core functionality |
+
+## Traceability
+
+Which phases cover which requirements. Updated during roadmap creation.
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| INPT-01 | — | Pending |
+| INPT-02 | — | Pending |
+| INPT-03 | — | Pending |
+| INPT-04 | — | Pending |
+| PREV-01 | — | Pending |
+| PREV-02 | — | Pending |
+| PREV-03 | — | Pending |
+| DWNL-01 | — | Pending |
+| DWNL-02 | — | Pending |
+| DWNL-03 | — | Pending |
+| DWNL-04 | — | Pending |
+| DWNL-05 | — | Pending |
+| DWNL-06 | — | Pending |
+| ERRH-01 | — | Pending |
+| ERRH-02 | — | Pending |
+| ERRH-03 | — | Pending |
+| ERRH-04 | — | Pending |
+| DSGN-01 | — | Pending |
+| DSGN-02 | — | Pending |
+| DSGN-03 | — | Pending |
+| DSGN-04 | — | Pending |
+| INFR-01 | — | Pending |
+| INFR-02 | — | Pending |
+| INFR-03 | — | Pending |
+
+**Coverage:**
+- v1 requirements: 24 total
+- Mapped to phases: 0
+- Unmapped: 24 ⚠️
+
+---
+*Requirements defined: 2026-02-25*
+*Last updated: 2026-02-25 after initial definition*
