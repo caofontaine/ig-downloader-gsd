@@ -25,9 +25,9 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **DWNL-01**: User can download a single photo at highest available quality
 - [x] **DWNL-02**: User can download a single video at highest available quality
 - [x] **DWNL-03**: User can download individual items from a carousel post
-- [ ] **DWNL-04**: User can download all carousel items at once
-- [ ] **DWNL-05**: Carousel "Download All" delivers a ZIP file containing all items
-- [ ] **DWNL-06**: Downloaded files follow naming convention: `username_timestamp.ext` for single items, `username_timestamp_x.ext` for carousel items, `username_date_shortcode.zip` for ZIP
+- [x] **DWNL-04**: User can download all carousel items at once
+- [x] **DWNL-05**: Carousel "Download All" delivers a ZIP file containing all items
+- [x] **DWNL-06**: Downloaded files follow naming convention: `username_timestamp.ext` for single items, `username_timestamp_x.ext` for carousel items, `username_date_shortcode.zip` for ZIP
 
 ### Error Handling
 
@@ -91,9 +91,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DWNL-01 | Phase 2 | Complete |
 | DWNL-02 | Phase 2 | Complete |
 | DWNL-03 | Phase 2 | Complete |
-| DWNL-04 | Phase 3 | Pending |
-| DWNL-05 | Phase 3 | Pending |
-| DWNL-06 | Phase 3 | Pending |
+| DWNL-04 | Phase 3 | Complete |
+| DWNL-05 | Phase 3 | Complete |
+| DWNL-06 | Phase 3 | Complete |
 | ERRH-01 | Phase 2 | Complete |
 | ERRH-02 | Phase 2 | Complete |
 | ERRH-03 | Phase 2 | Complete |

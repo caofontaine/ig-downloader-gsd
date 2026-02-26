@@ -18,16 +18,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-02-26)
 
 **Core value:** Users can paste any public Instagram post URL and download the media at maximum quality — quickly, reliably, and without ads or jank.
-**Current focus:** Phase 3: Polish and Differentiators — Plan 1 of 3 complete
+**Current focus:** Phase 3: Polish and Differentiators — Plan 2 of 3 complete
 
 ## Current Position
 
 Phase: 3 of 4 (Polish and Differentiators) — in progress
-Plan: 1 of 3 in current phase (Plan 03-01 complete)
-Status: Plan 03-01 complete — Instagram gradient stripe, dark mode toggle, full component theme adaptation
-Last activity: 2026-02-26 — Plan 03-01 complete: gradient branding, dark mode, ThemeToggle, CSS variable system
+Plan: 2 of 3 in current phase (Plan 03-02 complete)
+Status: Plan 03-02 complete — username_timestamp file naming, DownloadAllButton with JSZip ZIP creation for carousel posts
+Last activity: 2026-02-26 — Plan 03-02 complete: descriptive filenames, Download All ZIP feature
 
-Progress: [█████░░░░░] 50%
+Progress: [██████░░░░] 60%
 
 ## Performance Metrics
 
@@ -42,7 +42,7 @@ Progress: [█████░░░░░] 50%
 |-------|-------|-------|----------|
 | 01-extraction-foundation | 3 | ~8 min | ~3 min |
 | 02-core-ui-and-download-flow | 2 | ~4 min | ~2 min |
-| 03-polish-and-differentiators | 1 | ~2 min | ~2 min |
+| 03-polish-and-differentiators | 2 | ~6 min | ~3 min |
 
 **Recent Trend:**
 - Last 5 plans: 01-01 (3 min), 01-02 (2 min), 01-03 (~3 min code), 02-01 (2 min), 02-02 (2 min)
@@ -83,6 +83,10 @@ Recent decisions affecting current work:
 - [Phase 03-01]: Gradient stripe uses soft pastel colors (#f7a8b8/#c4a0d4/#f5c28a) — premium/understated per user decision
 - [Phase 03-01]: App defaults to light mode, no system preference detection — explicit user choice
 - [Phase 03-01]: Inverted button pattern (var(--foreground) bg + var(--background) text) provides natural contrast in both themes
+- [Phase 03-02]: JSZip loaded via dynamic import (not static) — keeps ~100KB out of initial bundle, loaded only on user action
+- [Phase 03-02]: Filename utilities extracted to src/lib/download-utils.ts — shared by DownloadButton and DownloadAllButton
+- [Phase 03-02]: DownloadAllButton uses outlined style (var(--surface)/var(--border)) to contrast with solid DownloadButton
+- [Phase 03-02]: Filename convention: username_YYYYMMDD.ext (single), username_YYYYMMDD_N.ext (carousel item), username_YYYYMMDD_shortcode.zip (ZIP)
 
 ### Pending Todos
 
@@ -96,5 +100,5 @@ None.
 ## Session Continuity
 
 Last session: 2026-02-26
-Stopped at: Completed 03-01-PLAN.md — gradient branding, dark mode, ThemeToggle, full component CSS variable adaptation
-Resume file: .planning/phases/03-polish-and-differentiators/03-01-SUMMARY.md
+Stopped at: Completed 03-02-PLAN.md — descriptive file naming (username_YYYYMMDD), DownloadAllButton with JSZip ZIP download for carousels
+Resume file: .planning/phases/03-polish-and-differentiators/03-02-SUMMARY.md
