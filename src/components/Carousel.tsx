@@ -48,7 +48,7 @@ export function Carousel({ items, shortcode }: CarouselProps) {
           {currentItem.type === "image" ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={currentItem.url}
+              src={`/api/media?url=${encodeURIComponent(currentItem.url)}`}
               alt={`Carousel item ${currentIndex + 1} of ${total}`}
               className="w-full object-contain"
               style={{ display: "block" }}
@@ -56,7 +56,7 @@ export function Carousel({ items, shortcode }: CarouselProps) {
           ) : playingIndex === currentIndex ? (
             /* Playing state */
             <video
-              src={currentItem.url}
+              src={`/api/media?url=${encodeURIComponent(currentItem.url)}`}
               controls
               autoPlay
               className="w-full"
@@ -72,7 +72,7 @@ export function Carousel({ items, shortcode }: CarouselProps) {
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={currentItem.thumbnailUrl}
+                src={`/api/media?url=${encodeURIComponent(currentItem.thumbnailUrl)}`}
                 alt={`Video thumbnail ${currentIndex + 1} of ${total}`}
                 className="w-full object-contain"
                 style={{ display: "block" }}

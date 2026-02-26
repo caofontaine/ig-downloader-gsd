@@ -19,7 +19,7 @@ export function VideoPreview({ item, shortcode }: VideoPreviewProps) {
         {playing ? (
           /* Playing state: show video element */
           <video
-            src={item.url}
+            src={`/api/media?url=${encodeURIComponent(item.url)}`}
             controls
             autoPlay
             className="w-full"
@@ -35,7 +35,7 @@ export function VideoPreview({ item, shortcode }: VideoPreviewProps) {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={item.thumbnailUrl}
+              src={`/api/media?url=${encodeURIComponent(item.thumbnailUrl)}`}
               alt="Video thumbnail"
               className="w-full object-contain"
               style={{ display: "block" }}

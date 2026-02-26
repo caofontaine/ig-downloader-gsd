@@ -28,17 +28,15 @@ export default function Home() {
             : "flex-1 items-center justify-center pb-24"
         }`}
       >
-        {/* App title/tagline — shown when no results */}
-        {!hasResults && (
-          <div className="mb-8 text-center">
-            <h2 className="text-2xl font-semibold text-zinc-900">
-              Download Instagram Photos &amp; Videos
-            </h2>
-            <p className="mt-2 text-sm text-zinc-500">
-              Paste any public Instagram post URL to preview and download at full quality.
-            </p>
-          </div>
-        )}
+        {/* App title/tagline */}
+        <div className={`text-center ${hasResults ? "mb-4" : "mb-8"}`}>
+          <h2 className="text-2xl font-semibold text-zinc-900">
+            Download Instagram Photos &amp; Videos
+          </h2>
+          <p className="mt-2 text-sm text-zinc-500">
+            Paste any public Instagram post URL to preview and download at full quality.
+          </p>
+        </div>
 
         {/* URL input */}
         <UrlInput onSubmit={fetchPost} loading={loading} />

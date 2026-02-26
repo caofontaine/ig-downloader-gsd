@@ -11,10 +11,10 @@ interface PhotoPreviewProps {
 export function PhotoPreview({ item, shortcode }: PhotoPreviewProps) {
   return (
     <div className="overflow-hidden rounded-lg border border-zinc-200 bg-white shadow-sm">
-      {/* Photo */}
+      {/* Photo — proxied through /api/media to bypass CDN referrer checks */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={item.url}
+        src={`/api/media?url=${encodeURIComponent(item.url)}`}
         alt="Instagram photo"
         className="w-full object-contain"
         style={{ display: "block" }}
