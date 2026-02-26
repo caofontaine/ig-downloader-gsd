@@ -70,3 +70,13 @@ body {
   background-size: 300% 300%;
   animation: gradient-pulse 2s ease infinite;
 }
+
+/* Spinner animation for loading states (e.g., DownloadAllButton) */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

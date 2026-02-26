@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { MediaItem } from "@/lib/instagram/types";
 import { DownloadButton } from "./DownloadButton";
+import { DownloadAllButton } from "./DownloadAllButton";
 
 interface CarouselProps {
   items: MediaItem[];
@@ -209,6 +210,16 @@ export function Carousel({ items, shortcode, username, timestamp }: CarouselProp
           timestamp={timestamp}
           mediaType={currentItem.type}
           itemIndex={currentIndex + 1}
+        />
+      </div>
+
+      {/* Download All button — creates a ZIP of all carousel items */}
+      <div className="px-4 pb-4 mt-2">
+        <DownloadAllButton
+          items={items}
+          username={username}
+          timestamp={timestamp}
+          shortcode={shortcode}
         />
       </div>
     </div>
