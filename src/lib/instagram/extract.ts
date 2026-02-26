@@ -31,7 +31,13 @@ function shortcodeToTimestamp(shortcode: string): number {
   for (const char of shortcode) {
     mediaId = mediaId * base + BigInt(SHORTCODE_CHARS.indexOf(char));
   }
-  return Number(mediaId >> shift) + 1314220021;
+  const raw = Number(mediaId >> shift);
+  // Newer Instagram IDs encode millisecond-precision timestamps.
+  // Detect by checking if the raw offset exceeds a plausible seconds range.
+  if (raw > 2_000_000_000) {
+    return Math.floor(raw / 1000) + 1314220021;
+  }
+  return raw + 1314220021;
 }
 
 /**
