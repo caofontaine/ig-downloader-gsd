@@ -10,7 +10,13 @@ interface PhotoPreviewProps {
 
 export function PhotoPreview({ item, shortcode }: PhotoPreviewProps) {
   return (
-    <div className="overflow-hidden rounded-lg border border-zinc-200 bg-white shadow-sm">
+    <div
+      className="overflow-hidden rounded-lg border shadow-sm"
+      style={{
+        backgroundColor: "var(--surface)",
+        borderColor: "var(--border)",
+      }}
+    >
       {/* Photo — proxied through /api/media to bypass CDN referrer checks */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
@@ -22,8 +28,14 @@ export function PhotoPreview({ item, shortcode }: PhotoPreviewProps) {
 
       {/* Metadata */}
       <div className="px-4 pb-1 pt-3">
-        <div className="flex items-center gap-2 text-xs text-zinc-500">
-          <span className="rounded bg-zinc-100 px-2 py-0.5 font-medium text-zinc-700">
+        <div className="flex items-center gap-2 text-xs" style={{ color: "var(--text-secondary)" }}>
+          <span
+            className="rounded px-2 py-0.5 font-medium"
+            style={{
+              backgroundColor: "var(--badge-bg)",
+              color: "var(--badge-text)",
+            }}
+          >
             Photo
           </span>
           <span>

@@ -13,8 +13,14 @@ export function VideoPreview({ item, shortcode }: VideoPreviewProps) {
   const [playing, setPlaying] = useState(false);
 
   return (
-    <div className="overflow-hidden rounded-lg border border-zinc-200 bg-white shadow-sm">
-      {/* Video area */}
+    <div
+      className="overflow-hidden rounded-lg border shadow-sm"
+      style={{
+        backgroundColor: "var(--surface)",
+        borderColor: "var(--border)",
+      }}
+    >
+      {/* Video area — bg-black always, video areas are dark regardless of theme */}
       <div className="relative w-full bg-black">
         {playing ? (
           /* Playing state: show video element */
@@ -62,8 +68,14 @@ export function VideoPreview({ item, shortcode }: VideoPreviewProps) {
 
       {/* Metadata */}
       <div className="px-4 pb-1 pt-3">
-        <div className="flex items-center gap-2 text-xs text-zinc-500">
-          <span className="rounded bg-zinc-100 px-2 py-0.5 font-medium text-zinc-700">
+        <div className="flex items-center gap-2 text-xs" style={{ color: "var(--text-secondary)" }}>
+          <span
+            className="rounded px-2 py-0.5 font-medium"
+            style={{
+              backgroundColor: "var(--badge-bg)",
+              color: "var(--badge-text)",
+            }}
+          >
             Video
           </span>
           <span>

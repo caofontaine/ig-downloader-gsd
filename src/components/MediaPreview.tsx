@@ -13,7 +13,9 @@ export function MediaPreview({ post }: MediaPreviewProps) {
   return (
     <div className="w-full">
       {/* Username */}
-      <p className="mb-3 text-sm text-zinc-500">@{post.username}</p>
+      <p className="mb-3 text-sm" style={{ color: "var(--text-secondary)" }}>
+        @{post.username}
+      </p>
 
       {/* Media content routed by type */}
       {post.type === "image" && (

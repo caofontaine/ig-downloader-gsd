@@ -33,14 +33,23 @@ export function UrlInput({ onSubmit, loading }: UrlInputProps) {
         onKeyDown={handleKeyDown}
         disabled={loading}
         placeholder="Paste Instagram URL..."
-        className="flex-1 rounded-lg border border-zinc-300 bg-white px-4 py-3 text-sm text-zinc-900 placeholder-zinc-400 shadow-sm transition-colors focus:border-zinc-500 focus:outline-none focus:ring-2 focus:ring-zinc-200 disabled:cursor-not-allowed disabled:opacity-60 min-h-[44px]"
+        className="flex-1 rounded-lg border px-4 py-3 text-sm shadow-sm transition-colors focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:opacity-60 min-h-[44px]"
+        style={{
+          backgroundColor: "var(--surface)",
+          borderColor: "var(--border)",
+          color: "var(--foreground)",
+        }}
         aria-label="Instagram post URL"
       />
       <button
         type="button"
         onClick={handleSubmit}
         disabled={isDisabled}
-        className="rounded-lg bg-zinc-900 px-5 py-3 text-sm font-medium text-white shadow-sm transition-colors hover:bg-zinc-700 disabled:cursor-not-allowed disabled:opacity-50 min-h-[44px]"
+        className="rounded-lg px-5 py-3 text-sm font-medium shadow-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50 min-h-[44px]"
+        style={{
+          backgroundColor: "var(--foreground)",
+          color: "var(--background)",
+        }}
       >
         {loading ? "Fetching..." : "Fetch"}
       </button>

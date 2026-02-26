@@ -37,7 +37,13 @@ export function Carousel({ items, shortcode }: CarouselProps) {
   }
 
   return (
-    <div className="overflow-hidden rounded-lg border border-zinc-200 bg-white shadow-sm">
+    <div
+      className="overflow-hidden rounded-lg border shadow-sm"
+      style={{
+        backgroundColor: "var(--surface)",
+        borderColor: "var(--border)",
+      }}
+    >
       {/* Slide area */}
       <div className="relative w-full bg-black">
         {/* Media content */}
@@ -154,16 +160,18 @@ export function Carousel({ items, shortcode }: CarouselProps) {
             key={index}
             type="button"
             onClick={() => goTo(index)}
-            className={`flex h-8 w-8 items-center justify-center transition-colors`}
+            className="flex h-8 w-8 items-center justify-center transition-colors"
             aria-label={`Go to item ${index + 1}`}
             aria-current={currentIndex === index ? "true" : undefined}
           >
             <span
-              className={`block h-2 w-2 rounded-full transition-colors ${
-                currentIndex === index
-                  ? "bg-zinc-900"
-                  : "bg-zinc-300 hover:bg-zinc-500"
-              }`}
+              className="block h-2 w-2 rounded-full transition-colors"
+              style={{
+                backgroundColor:
+                  currentIndex === index
+                    ? "var(--foreground)"
+                    : "var(--border)",
+              }}
             />
           </button>
         ))}
@@ -171,14 +179,20 @@ export function Carousel({ items, shortcode }: CarouselProps) {
 
       {/* Metadata */}
       <div className="px-4 pb-1">
-        <div className="flex items-center gap-2 text-xs text-zinc-500">
-          <span className="rounded bg-zinc-100 px-2 py-0.5 font-medium text-zinc-700">
+        <div className="flex items-center gap-2 text-xs" style={{ color: "var(--text-secondary)" }}>
+          <span
+            className="rounded px-2 py-0.5 font-medium"
+            style={{
+              backgroundColor: "var(--badge-bg)",
+              color: "var(--badge-text)",
+            }}
+          >
             {currentItem.type === "image" ? "Photo" : "Video"}
           </span>
           <span>
             {currentItem.width} x {currentItem.height}
           </span>
-          <span className="ml-auto text-zinc-400">
+          <span className="ml-auto" style={{ color: "var(--text-tertiary)" }}>
             {currentIndex + 1} / {total}
           </span>
         </div>
