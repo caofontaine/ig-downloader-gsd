@@ -15,6 +15,26 @@ import { InstagramExtractionError } from "@/lib/instagram/errors";
 // ============================================================================
 
 /**
+ * Derives the post creation timestamp from an Instagram shortcode.
+ * Shortcodes are base64-encoded media IDs using a custom alphabet.
+ * The media ID encodes the creation timestamp in its upper bits:
+ *   timestamp = (mediaId >> 23) + 1314220021
+ * where 1314220021 is Instagram's epoch offset (2011-08-24T21:27:01Z).
+ */
+const SHORTCODE_CHARS =
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+
+function shortcodeToTimestamp(shortcode: string): number {
+  let mediaId = BigInt(0);
+  const base = BigInt(64);
+  const shift = BigInt(23);
+  for (const char of shortcode) {
+    mediaId = mediaId * base + BigInt(SHORTCODE_CHARS.indexOf(char));
+  }
+  return Number(mediaId >> shift) + 1314220021;
+}
+
+/**
  * Normalizes a single carousel child node or standalone image/video item
  * into a MediaItem.
  */
@@ -78,8 +98,8 @@ function normalizePost(raw: XdtShortcodeMedia): InstagramPost {
     shortcode: raw.shortcode,
     type,
     username: raw.owner.username,
-    // taken_at is absent from the GraphQL method response — set to null
-    timestamp: raw.taken_at ?? null,
+    // taken_at is absent from GraphQL method — derive from shortcode
+    timestamp: raw.taken_at ?? shortcodeToTimestamp(raw.shortcode),
     width: raw.dimensions.width,
     height: raw.dimensions.height,
     items,
