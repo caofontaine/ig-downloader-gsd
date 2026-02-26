@@ -73,7 +73,9 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. An automated health check runs on a schedule against a known-good public post URL and alerts when extraction silently breaks
   3. All four URL format types (post, video, Reels, carousel) have been manually verified end-to-end on the production deployment
   4. The `doc_id` and other volatile extraction config values are stored in environment variables — updating them requires no code deploy, only an env var change
-**Plans**: TBD
+**Plans**: 2 plans
+- [ ] 04-01-PLAN.md — Config externalization, health/status endpoints, render.yaml blueprint, and 503 degradation
+- [ ] 04-02-PLAN.md — Production build verification and Render.com deployment with end-to-end URL format validation
 
 ## Progress
 
@@ -85,4 +87,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 1. Extraction Foundation | 3/3 | Complete   | 2026-02-26 |
 | 2. Core UI and Download Flow | 2/3 | In Progress|  |
 | 3. Polish and Differentiators | 3/3 | Complete   | 2026-02-26 |
-| 4. Hardening and Launch | 0/TBD | Not started | - |
+| 4. Hardening and Launch | 0/2 | Not started | - |
