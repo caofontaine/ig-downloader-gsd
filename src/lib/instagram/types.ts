@@ -60,7 +60,7 @@ export const MediaItemSchema = z.object({
  * Response path: json.data.xdt_shortcode_media
  *
  * Field mapping reference (Research Pattern 2):
- *   __typename        → "GraphImage" | "GraphVideo" | "GraphSidecar"
+ *   __typename        → "XDTGraphImage" | "XDTGraphVideo" | "XDTGraphSidecar"
  *   shortcode         → InstagramPost.shortcode
  *   owner.username    → InstagramPost.username
  *   taken_at          → InstagramPost.timestamp (NOT present in GraphQL method — null fallback)
@@ -71,7 +71,7 @@ export const MediaItemSchema = z.object({
  *   edge_sidecar_to_children.edges → carousel children
  */
 export const XdtShortcodeMediaSchema = z.object({
-  __typename: z.enum(["GraphImage", "GraphVideo", "GraphSidecar"]),
+  __typename: z.enum(["XDTGraphImage", "XDTGraphVideo", "XDTGraphSidecar"]),
   shortcode: z.string(),
   dimensions: z.object({
     width: z.number(),

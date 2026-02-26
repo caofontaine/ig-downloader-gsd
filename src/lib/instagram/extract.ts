@@ -57,9 +57,9 @@ function normalizeMediaItem(
  */
 function normalizePost(raw: XdtShortcodeMedia): InstagramPost {
   let type: "image" | "video" | "carousel";
-  if (raw.__typename === "GraphSidecar") {
+  if (raw.__typename === "XDTGraphSidecar") {
     type = "carousel";
-  } else if (raw.__typename === "GraphVideo") {
+  } else if (raw.__typename === "XDTGraphVideo") {
     type = "video";
   } else {
     type = "image";
