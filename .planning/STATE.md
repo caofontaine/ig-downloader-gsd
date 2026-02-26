@@ -2,48 +2,48 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: unknown
-last_updated: "2026-02-25T23:44:45.834Z"
+status: in_progress
+last_updated: "2026-02-26T00:08:25Z"
 progress:
   total_phases: 1
   completed_phases: 1
-  total_plans: 2
-  completed_plans: 2
+  total_plans: 3
+  completed_plans: 3
 ---
 
 # Project State
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-02-25)
+See: .planning/PROJECT.md (updated 2026-02-26)
 
 **Core value:** Users can paste any public Instagram post URL and download the media at maximum quality — quickly, reliably, and without ads or jank.
-**Current focus:** Phase 1: Extraction Foundation
+**Current focus:** Phase 1: Extraction Foundation — COMPLETE
 
 ## Current Position
 
-Phase: 1 of 4 (Extraction Foundation)
-Plan: 2 of 2 in current phase (Phase 1 complete)
-Status: In progress
-Last activity: 2026-02-25 — Plan 01-02 complete: Instagram extraction module, /api/extract, /api/download
+Phase: 1 of 4 (Extraction Foundation) — COMPLETE
+Plan: 3 of 3 in current phase (Phase 1 complete)
+Status: Phase 1 complete — all 3 plans executed, UAT gap closed
+Last activity: 2026-02-26 — Plan 01-03 complete: XDT typename fix restores /api/extract for real Instagram posts
 
 Progress: [██░░░░░░░░] 20%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 2
-- Average duration: 2.5 minutes
-- Total execution time: 5 minutes
+- Total plans completed: 3
+- Average duration: ~8 minutes (including 24h human UAT gap for plan 03)
+- Total execution time: 5 minutes code execution + human UAT
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01-extraction-foundation | 2 | 5 min | 2.5 min |
+| 01-extraction-foundation | 3 | ~8 min | ~3 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (3 min), 01-02 (2 min)
+- Last 5 plans: 01-01 (3 min), 01-02 (2 min), 01-03 (~3 min code)
 - Trend: -
 
 *Updated after each plan completion*
@@ -68,6 +68,7 @@ Recent decisions affecting current work:
 - [Phase 01-02]: Download route maxDuration=300 for Vercel Fluid Compute Hobby tier to handle large video streaming
 - [Phase 01-02]: SSRF protection via hostname allowlist: *.cdninstagram.com and *.fbcdn.net only
 - [Phase 01-02]: Content-Disposition: attachment on all downloads forces Save As dialog per user decision
+- [Phase 01-03]: Instagram xdt_shortcode_media returns XDT-prefixed typenames (XDTGraphImage, XDTGraphVideo, XDTGraphSidecar) — Zod enum and normalizePost comparisons must use XDT prefix
 
 ### Pending Todos
 
@@ -80,6 +81,6 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-02-25
-Stopped at: Completed 01-02-PLAN.md — Instagram extraction module, /api/extract, /api/download routes
-Resume file: .planning/phases/01-extraction-foundation/01-02-SUMMARY.md
+Last session: 2026-02-26
+Stopped at: Completed 01-03-PLAN.md — XDT typename fix, UAT gap closed, Phase 1 complete
+Resume file: .planning/phases/01-extraction-foundation/01-03-SUMMARY.md
