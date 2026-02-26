@@ -16,15 +16,15 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Preview
 
-- [ ] **PREV-01**: User sees photo thumbnail preview before downloading
-- [ ] **PREV-02**: User sees video preview before downloading
-- [ ] **PREV-03**: User sees all items in a carousel with individual previews
+- [x] **PREV-01**: User sees photo thumbnail preview before downloading
+- [x] **PREV-02**: User sees video preview before downloading
+- [x] **PREV-03**: User sees all items in a carousel with individual previews
 
 ### Download
 
-- [ ] **DWNL-01**: User can download a single photo at highest available quality
-- [ ] **DWNL-02**: User can download a single video at highest available quality
-- [ ] **DWNL-03**: User can download individual items from a carousel post
+- [x] **DWNL-01**: User can download a single photo at highest available quality
+- [x] **DWNL-02**: User can download a single video at highest available quality
+- [x] **DWNL-03**: User can download individual items from a carousel post
 - [ ] **DWNL-04**: User can download all carousel items at once
 - [ ] **DWNL-05**: Carousel "Download All" delivers a ZIP file containing all items
 - [ ] **DWNL-06**: Downloaded files follow naming convention: `username_timestamp.ext` for single items, `username_timestamp_x.ext` for carousel items, `username_date_shortcode.zip` for ZIP
@@ -41,7 +41,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **DSGN-01**: App uses Instagram-inspired gradient branding (pinks/purples/oranges)
 - [ ] **DSGN-02**: App supports dark mode with theme toggle
 - [x] **DSGN-03**: UI is clean and ad-free with minimal layout (input + button + results)
-- [ ] **DSGN-04**: App is mobile-responsive
+- [x] **DSGN-04**: App is mobile-responsive
 
 ### Infrastructure
 
@@ -85,12 +85,12 @@ Which phases cover which requirements. Updated during roadmap creation.
 | INPT-02 | Phase 2 | Complete |
 | INPT-03 | Phase 2 | Complete |
 | INPT-04 | Phase 2 | Complete |
-| PREV-01 | Phase 2 | Pending |
-| PREV-02 | Phase 2 | Pending |
-| PREV-03 | Phase 2 | Pending |
-| DWNL-01 | Phase 2 | Pending |
-| DWNL-02 | Phase 2 | Pending |
-| DWNL-03 | Phase 2 | Pending |
+| PREV-01 | Phase 2 | Complete |
+| PREV-02 | Phase 2 | Complete |
+| PREV-03 | Phase 2 | Complete |
+| DWNL-01 | Phase 2 | Complete |
+| DWNL-02 | Phase 2 | Complete |
+| DWNL-03 | Phase 2 | Complete |
 | DWNL-04 | Phase 3 | Pending |
 | DWNL-05 | Phase 3 | Pending |
 | DWNL-06 | Phase 3 | Pending |
@@ -101,7 +101,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DSGN-01 | Phase 3 | Pending |
 | DSGN-02 | Phase 3 | Pending |
 | DSGN-03 | Phase 2 | Complete |
-| DSGN-04 | Phase 2 | Pending |
+| DSGN-04 | Phase 2 | Complete |
 | INFR-01 | Phase 1 | Complete |
 | INFR-02 | Phase 1 | Complete |
 | INFR-03 | Phase 4 | Pending |

@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: in_progress
-last_updated: "2026-02-26T18:30:38Z"
+last_updated: "2026-02-26T18:35:18Z"
 progress:
   total_phases: 4
   completed_phases: 1
   total_plans: 6
-  completed_plans: 4
+  completed_plans: 5
 ---
 
 # Project State
@@ -18,16 +18,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-02-26)
 
 **Core value:** Users can paste any public Instagram post URL and download the media at maximum quality — quickly, reliably, and without ads or jank.
-**Current focus:** Phase 2: Core UI and Download Flow — Plan 1 of 3 complete
+**Current focus:** Phase 2: Core UI and Download Flow — Plan 2 of 3 complete
 
 ## Current Position
 
 Phase: 2 of 4 (Core UI and Download Flow) — in progress
-Plan: 1 of 3 in current phase (Plan 02-01 complete)
-Status: Plan 02-01 complete — input form, fetch hook, skeleton, error display
-Last activity: 2026-02-26 — Plan 02-01 complete: URL input, useInstagramPost hook, LoadingSkeleton, ErrorMessage
+Plan: 2 of 3 in current phase (Plan 02-02 complete)
+Status: Plan 02-02 complete — photo/video/carousel previews, per-item download buttons, mobile responsive
+Last activity: 2026-02-26 — Plan 02-02 complete: MediaPreview, PhotoPreview, VideoPreview, Carousel, DownloadButton
 
-Progress: [███░░░░░░░] 30%
+Progress: [████░░░░░░] 40%
 
 ## Performance Metrics
 
@@ -41,10 +41,10 @@ Progress: [███░░░░░░░] 30%
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-extraction-foundation | 3 | ~8 min | ~3 min |
-| 02-core-ui-and-download-flow | 1 | ~2 min | ~2 min |
+| 02-core-ui-and-download-flow | 2 | ~4 min | ~2 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (3 min), 01-02 (2 min), 01-03 (~3 min code), 02-01 (2 min)
+- Last 5 plans: 01-01 (3 min), 01-02 (2 min), 01-03 (~3 min code), 02-01 (2 min), 02-02 (2 min)
 - Trend: stable ~2-3 min/plan
 
 *Updated after each plan completion*
@@ -73,6 +73,10 @@ Recent decisions affecting current work:
 - [Phase 02-01]: FetchState as discriminated union (idle/loading/success/error) — prevents impossible states and enables clean boolean derivation
 - [Phase 02-01]: HTTP error mapping: 429→rate limit, 403→private, 404→not found, 400→invalid URL, other→generic
 - [Phase 02-01]: CSS skeleton animation via @keyframes + .skeleton-gradient utility class in globals.css
+- [Phase 02-02]: Hidden anchor download technique (<a> create/click/remove) avoids popup blockers vs window.open
+- [Phase 02-02]: Two-state (thumbnail/playing) video approach — useState sufficient, no library needed
+- [Phase 02-02]: Carousel tracks currentIndex + playingIndex separately — navigating away stops video playback
+- [Phase 02-02]: Explicit Viewport export in layout.tsx using Next.js Viewport type (App Router convention)
 
 ### Pending Todos
 
@@ -86,5 +90,5 @@ None.
 ## Session Continuity
 
 Last session: 2026-02-26
-Stopped at: Completed 02-01-PLAN.md — URL input form, useInstagramPost hook, LoadingSkeleton, ErrorMessage
-Resume file: .planning/phases/02-core-ui-and-download-flow/02-01-SUMMARY.md
+Stopped at: Completed 02-02-PLAN.md — MediaPreview, PhotoPreview, VideoPreview, Carousel, DownloadButton
+Resume file: .planning/phases/02-core-ui-and-download-flow/02-02-SUMMARY.md
