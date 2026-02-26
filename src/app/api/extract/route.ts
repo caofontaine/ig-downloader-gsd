@@ -3,10 +3,6 @@ import { parseInstagramShortcode } from "@/lib/instagram/parse-url";
 import { extractInstagramPost } from "@/lib/instagram/extract";
 import { InstagramExtractionError } from "@/lib/instagram/errors";
 
-// Route segment config: 30s is sufficient for a single GraphQL call.
-// (Vercel Fluid Compute Hobby max is 300s; we use 30s here for a fast endpoint.)
-export const maxDuration = 30;
-
 /**
  * POST /api/extract
  *
