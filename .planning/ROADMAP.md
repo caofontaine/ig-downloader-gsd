@@ -59,7 +59,10 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. User can toggle dark mode and the entire UI switches — including the gradient treatment — without a page reload
   3. User can click "Download All" on a carousel post and receive a ZIP file containing all items
   4. Downloaded files are named `username_timestamp.ext` for single items and `username_date_shortcode.zip` for carousel ZIPs — not random hashes or unnamed blobs
-**Plans**: TBD
+**Plans**: 3 plans
+- [ ] 03-01-PLAN.md — Dark mode infrastructure, gradient accent stripe, and component theme updates
+- [ ] 03-02-PLAN.md — Descriptive file naming convention and carousel ZIP download
+- [ ] 03-03-PLAN.md — Visual and functional verification checkpoint
 
 ### Phase 4: Hardening and Launch
 **Goal**: The app is publicly deployed, monitored for extraction breakage, and validated against every URL format and edge case before real users arrive
@@ -81,5 +84,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Extraction Foundation | 3/3 | Complete   | 2026-02-26 |
 | 2. Core UI and Download Flow | 2/3 | In Progress|  |
-| 3. Polish and Differentiators | 0/TBD | Not started | - |
+| 3. Polish and Differentiators | 0/3 | Not started | - |
 | 4. Hardening and Launch | 0/TBD | Not started | - |
