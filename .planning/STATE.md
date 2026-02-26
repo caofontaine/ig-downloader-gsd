@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-02-26T22:01:30Z"
+last_updated: "2026-02-26T22:23:42Z"
 progress:
   total_phases: 4
-  completed_phases: 3
+  completed_phases: 4
   total_plans: 11
-  completed_plans: 10
+  completed_plans: 11
 ---
 
 # Project State
@@ -18,16 +18,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-02-26)
 
 **Core value:** Users can paste any public Instagram post URL and download the media at maximum quality — quickly, reliably, and without ads or jank.
-**Current focus:** Phase 4: Hardening and Launch — Plan 01 complete
+**Current focus:** Phase 4: Hardening and Launch — COMPLETE
 
 ## Current Position
 
-Phase: 4 of 4 (Hardening and Launch) — in progress
-Plan: 1 of 2 in current phase (Plan 04-01 complete)
-Status: Phase 04 plan 01 complete — render.yaml deployment blueprint, /api/health + /api/status endpoints, externalized INSTAGRAM_GRAPHQL_DOC_ID with 503 degradation
-Last activity: 2026-02-26 — Plan 04-01 complete: render.yaml, health/status endpoints, config externalization, 503 client handling
+Phase: 4 of 4 (Hardening and Launch) — COMPLETE
+Plan: 2 of 2 in current phase (Plan 04-02 complete)
+Status: ALL PHASES COMPLETE — app deployed to Render.com, all four URL formats verified end-to-end on production
+Last activity: 2026-02-26 — Plan 04-02 complete: production deployment to Render.com, end-to-end UAT passed (photo, video, Reel, carousel)
 
-Progress: [█████████░] 90%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
@@ -94,6 +94,7 @@ Recent decisions affecting current work:
 - [Phase 04-01]: plan: free in render.yaml per user decision (Render free tier)
 - [Phase 04-01]: /api/status always returns 200 — endpoint health is independent of extraction health; degraded state reported in body
 - [Phase 04-01]: Canary test in /api/status is optional — only runs when INSTAGRAM_CANARY_POST_URL is set, uses dynamic import
+- [Phase 04-02]: maxDuration removed from extract route — Vercel-specific route segment config is a no-op on Render and adds confusion
 
 ### Pending Todos
 
@@ -107,5 +108,5 @@ None.
 ## Session Continuity
 
 Last session: 2026-02-26
-Stopped at: Completed 04-01-PLAN.md — render.yaml blueprint, /api/health + /api/status endpoints, config externalization, 503 graceful degradation
-Resume file: .planning/phases/04-hardening-and-launch/04-01-SUMMARY.md
+Stopped at: Completed 04-02-PLAN.md — production deployment to Render.com, all four URL formats verified end-to-end on production. ALL PHASES COMPLETE.
+Resume file: .planning/phases/04-hardening-and-launch/04-02-SUMMARY.md
