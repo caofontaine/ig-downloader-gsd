@@ -5,6 +5,7 @@ import { UrlInput } from "@/components/UrlInput";
 import { LoadingSkeleton } from "@/components/LoadingSkeleton";
 import { ErrorMessage } from "@/components/ErrorMessage";
 import { MediaPreview } from "@/components/MediaPreview";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export default function Home() {
   const { post, error, loading, fetchPost } = useInstagramPost();
@@ -12,13 +13,30 @@ export default function Home() {
   const hasResults = post !== null || error !== null || loading;
 
   return (
-    <div className="flex min-h-screen flex-col items-center bg-zinc-50">
+    <div
+      className="flex min-h-screen flex-col items-center"
+      style={{ backgroundColor: "var(--background)" }}
+    >
       {/* Header */}
-      <header className="w-full border-b border-zinc-200 bg-white px-4 py-4">
+      <header
+        className="w-full border-b px-4 py-4"
+        style={{
+          backgroundColor: "var(--surface)",
+          borderColor: "var(--border)",
+        }}
+      >
         <div className="mx-auto max-w-md">
-          <h1 className="text-lg font-semibold text-zinc-900">IG Downloader</h1>
+          <h1
+            className="text-lg font-semibold"
+            style={{ color: "var(--foreground)" }}
+          >
+            IG Downloader
+          </h1>
         </div>
       </header>
+
+      {/* Gradient accent stripe — soft pastel Instagram colors */}
+      <div className="gradient-stripe w-full" />
 
       {/* Main content */}
       <main
@@ -30,10 +48,16 @@ export default function Home() {
       >
         {/* App title/tagline */}
         <div className={`text-center ${hasResults ? "mb-4" : "mb-8"}`}>
-          <h2 className="text-2xl font-semibold text-zinc-900">
+          <h2
+            className="text-2xl font-semibold"
+            style={{ color: "var(--foreground)" }}
+          >
             Download Instagram Photos &amp; Videos
           </h2>
-          <p className="mt-2 text-sm text-zinc-500">
+          <p
+            className="mt-2 text-sm"
+            style={{ color: "var(--text-secondary)" }}
+          >
             Paste any public Instagram post URL to preview and download at full quality.
           </p>
         </div>
@@ -55,6 +79,11 @@ export default function Home() {
           </div>
         )}
       </main>
+
+      {/* Footer with theme toggle */}
+      <footer className="mt-auto py-6 text-center">
+        <ThemeToggle />
+      </footer>
     </div>
   );
 }

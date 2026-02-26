@@ -3,6 +3,25 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --surface: #ffffff;
+  --surface-hover: #f4f4f5;
+  --border: #e4e4e7;
+  --text-secondary: #71717a;
+  --text-tertiary: #a1a1aa;
+  --badge-bg: #f4f4f5;
+  --badge-text: #3f3f46;
+}
+
+[data-theme="dark"] {
+  --background: #0f0f0f;
+  --foreground: #e5e5e5;
+  --surface: #1a1a1a;
+  --surface-hover: #252525;
+  --border: #2a2a2a;
+  --text-secondary: #a1a1a1;
+  --text-tertiary: #707070;
+  --badge-bg: #252525;
+  --badge-text: #d4d4d4;
 }
 
 @theme inline {
@@ -12,20 +31,19 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
 
-/* Instagram gradient skeleton animation */
+/* Instagram gradient accent stripe — soft pastel, premium and understated */
+.gradient-stripe {
+  height: 3px;
+  background: linear-gradient(90deg, #f7a8b8 0%, #c4a0d4 50%, #f5c28a 100%);
+}
+
+/* Instagram gradient skeleton animation — intentionally bolder for loading state */
 @keyframes gradient-pulse {
   0% {
     background-position: 0% 50%;
