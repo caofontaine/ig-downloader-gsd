@@ -45,7 +45,10 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. User sees all items in a carousel with individual download buttons for each item
   5. User sees a specific, helpful error message for each failure mode: invalid URL format, private post, post not found, and rate limit exceeded
   6. The app is usable on a mobile screen (no horizontal scroll, tappable buttons)
-**Plans**: TBD
+**Plans**: 3 plans
+- [ ] 02-01-PLAN.md — Page layout, URL input with validation, fetch hook, loading skeleton, and error display
+- [ ] 02-02-PLAN.md — Media previews (photo, video, carousel), download buttons, and mobile responsiveness
+- [ ] 02-03-PLAN.md — End-to-end visual and functional verification checkpoint
 
 ### Phase 3: Polish and Differentiators
 **Goal**: The app looks and feels like a premium Instagram-native tool — gradient branding, dark mode, ZIP download for carousels, and correctly named downloaded files
@@ -77,6 +80,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Extraction Foundation | 3/3 | Complete   | 2026-02-26 |
-| 2. Core UI and Download Flow | 0/TBD | Not started | - |
+| 2. Core UI and Download Flow | 0/3 | Not started | - |
 | 3. Polish and Differentiators | 0/TBD | Not started | - |
 | 4. Hardening and Launch | 0/TBD | Not started | - |
