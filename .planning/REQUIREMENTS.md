@@ -38,8 +38,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Design
 
-- [ ] **DSGN-01**: App uses Instagram-inspired gradient branding (pinks/purples/oranges)
-- [ ] **DSGN-02**: App supports dark mode with theme toggle
+- [x] **DSGN-01**: App uses Instagram-inspired gradient branding (pinks/purples/oranges)
+- [x] **DSGN-02**: App supports dark mode with theme toggle
 - [x] **DSGN-03**: UI is clean and ad-free with minimal layout (input + button + results)
 - [x] **DSGN-04**: App is mobile-responsive
 
@@ -98,8 +98,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | ERRH-02 | Phase 2 | Complete |
 | ERRH-03 | Phase 2 | Complete |
 | ERRH-04 | Phase 2 | Complete |
-| DSGN-01 | Phase 3 | Pending |
-| DSGN-02 | Phase 3 | Pending |
+| DSGN-01 | Phase 3 | Complete |
+| DSGN-02 | Phase 3 | Complete |
 | DSGN-03 | Phase 2 | Complete |
 | DSGN-04 | Phase 2 | Complete |
 | INFR-01 | Phase 1 | Complete |

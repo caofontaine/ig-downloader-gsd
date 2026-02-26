@@ -18,16 +18,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-02-26)
 
 **Core value:** Users can paste any public Instagram post URL and download the media at maximum quality — quickly, reliably, and without ads or jank.
-**Current focus:** Phase 2: Core UI and Download Flow — Plan 2 of 3 complete
+**Current focus:** Phase 3: Polish and Differentiators — Plan 1 of 3 complete
 
 ## Current Position
 
-Phase: 2 of 4 (Core UI and Download Flow) — in progress
-Plan: 2 of 3 in current phase (Plan 02-02 complete)
-Status: Plan 02-02 complete — photo/video/carousel previews, per-item download buttons, mobile responsive
-Last activity: 2026-02-26 — Plan 02-02 complete: MediaPreview, PhotoPreview, VideoPreview, Carousel, DownloadButton
+Phase: 3 of 4 (Polish and Differentiators) — in progress
+Plan: 1 of 3 in current phase (Plan 03-01 complete)
+Status: Plan 03-01 complete — Instagram gradient stripe, dark mode toggle, full component theme adaptation
+Last activity: 2026-02-26 — Plan 03-01 complete: gradient branding, dark mode, ThemeToggle, CSS variable system
 
-Progress: [████░░░░░░] 40%
+Progress: [█████░░░░░] 50%
 
 ## Performance Metrics
 
@@ -42,6 +42,7 @@ Progress: [████░░░░░░] 40%
 |-------|-------|-------|----------|
 | 01-extraction-foundation | 3 | ~8 min | ~3 min |
 | 02-core-ui-and-download-flow | 2 | ~4 min | ~2 min |
+| 03-polish-and-differentiators | 1 | ~2 min | ~2 min |
 
 **Recent Trend:**
 - Last 5 plans: 01-01 (3 min), 01-02 (2 min), 01-03 (~3 min code), 02-01 (2 min), 02-02 (2 min)
@@ -77,6 +78,11 @@ Recent decisions affecting current work:
 - [Phase 02-02]: Two-state (thumbnail/playing) video approach — useState sufficient, no library needed
 - [Phase 02-02]: Carousel tracks currentIndex + playingIndex separately — navigating away stops video playback
 - [Phase 02-02]: Explicit Viewport export in layout.tsx using Next.js Viewport type (App Router convention)
+- [Phase 03-01]: data-theme attribute on html element (not Tailwind dark: variant) — works with CSS custom properties without Tailwind config changes
+- [Phase 03-01]: Inline script in layout.tsx <head> reads localStorage and sets data-theme before React hydrates — prevents flash of wrong theme
+- [Phase 03-01]: Gradient stripe uses soft pastel colors (#f7a8b8/#c4a0d4/#f5c28a) — premium/understated per user decision
+- [Phase 03-01]: App defaults to light mode, no system preference detection — explicit user choice
+- [Phase 03-01]: Inverted button pattern (var(--foreground) bg + var(--background) text) provides natural contrast in both themes
 
 ### Pending Todos
 
@@ -90,5 +96,5 @@ None.
 ## Session Continuity
 
 Last session: 2026-02-26
-Stopped at: Completed 02-02-PLAN.md — MediaPreview, PhotoPreview, VideoPreview, Carousel, DownloadButton
-Resume file: .planning/phases/02-core-ui-and-download-flow/02-02-SUMMARY.md
+Stopped at: Completed 03-01-PLAN.md — gradient branding, dark mode, ThemeToggle, full component CSS variable adaptation
+Resume file: .planning/phases/03-polish-and-differentiators/03-01-SUMMARY.md
