@@ -22,7 +22,7 @@ export default function Home() {
 
       {/* Main content */}
       <main
-        className={`flex w-full max-w-md flex-col px-4 transition-all duration-300 ${
+        className={`flex w-full max-w-md flex-col px-4 sm:px-0 transition-all duration-300 ${
           hasResults
             ? "mt-8 items-start"
             : "flex-1 items-center justify-center pb-24"

@@ -1,0 +1,197 @@
+"use client";
+
+import { useState } from "react";
+import { MediaItem } from "@/lib/instagram/types";
+import { DownloadButton } from "./DownloadButton";
+
+interface CarouselProps {
+  items: MediaItem[];
+  shortcode: string;
+}
+
+export function Carousel({ items, shortcode }: CarouselProps) {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [playingIndex, setPlayingIndex] = useState<number | null>(null);
+
+  const total = items.length;
+  const currentItem = items[currentIndex];
+
+  function goTo(index: number) {
+    setCurrentIndex(index);
+    // Stop playback when navigating away
+    if (playingIndex !== index) {
+      setPlayingIndex(null);
+    }
+  }
+
+  function goPrev() {
+    if (currentIndex > 0) {
+      goTo(currentIndex - 1);
+    }
+  }
+
+  function goNext() {
+    if (currentIndex < total - 1) {
+      goTo(currentIndex + 1);
+    }
+  }
+
+  return (
+    <div className="overflow-hidden rounded-lg border border-zinc-200 bg-white shadow-sm">
+      {/* Slide area */}
+      <div className="relative w-full bg-black">
+        {/* Media content */}
+        <div
+          className="w-full transition-opacity duration-200"
+          style={{ opacity: 1 }}
+        >
+          {currentItem.type === "image" ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={currentItem.url}
+              alt={`Carousel item ${currentIndex + 1} of ${total}`}
+              className="w-full object-contain"
+              style={{ display: "block" }}
+            />
+          ) : playingIndex === currentIndex ? (
+            /* Playing state */
+            <video
+              src={currentItem.url}
+              controls
+              autoPlay
+              className="w-full"
+              style={{ display: "block", maxHeight: "70vh" }}
+            />
+          ) : (
+            /* Video thumbnail state */
+            <button
+              type="button"
+              onClick={() => setPlayingIndex(currentIndex)}
+              className="relative block w-full cursor-pointer"
+              aria-label="Play video"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={currentItem.thumbnailUrl}
+                alt={`Video thumbnail ${currentIndex + 1} of ${total}`}
+                className="w-full object-contain"
+                style={{ display: "block" }}
+              />
+              {/* Play icon overlay */}
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-black/60 transition-transform hover:scale-110">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="28"
+                    height="28"
+                    viewBox="0 0 24 24"
+                    fill="white"
+                    aria-hidden="true"
+                  >
+                    <polygon points="5,3 19,12 5,21" />
+                  </svg>
+                </div>
+              </div>
+            </button>
+          )}
+        </div>
+
+        {/* Left arrow */}
+        {currentIndex > 0 && (
+          <button
+            type="button"
+            onClick={goPrev}
+            className="absolute left-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white transition-colors hover:bg-black/70"
+            aria-label="Previous item"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+        )}
+
+        {/* Right arrow */}
+        {currentIndex < total - 1 && (
+          <button
+            type="button"
+            onClick={goNext}
+            className="absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white transition-colors hover:bg-black/70"
+            aria-label="Next item"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+        )}
+      </div>
+
+      {/* Dot indicators */}
+      <div className="flex items-center justify-center gap-1.5 py-3">
+        {items.map((_, index) => (
+          <button
+            key={index}
+            type="button"
+            onClick={() => goTo(index)}
+            className={`flex h-8 w-8 items-center justify-center transition-colors`}
+            aria-label={`Go to item ${index + 1}`}
+            aria-current={currentIndex === index ? "true" : undefined}
+          >
+            <span
+              className={`block h-2 w-2 rounded-full transition-colors ${
+                currentIndex === index
+                  ? "bg-zinc-900"
+                  : "bg-zinc-300 hover:bg-zinc-500"
+              }`}
+            />
+          </button>
+        ))}
+      </div>
+
+      {/* Metadata */}
+      <div className="px-4 pb-1">
+        <div className="flex items-center gap-2 text-xs text-zinc-500">
+          <span className="rounded bg-zinc-100 px-2 py-0.5 font-medium text-zinc-700">
+            {currentItem.type === "image" ? "Photo" : "Video"}
+          </span>
+          <span>
+            {currentItem.width} x {currentItem.height}
+          </span>
+          <span className="ml-auto text-zinc-400">
+            {currentIndex + 1} / {total}
+          </span>
+        </div>
+      </div>
+
+      {/* Per-item download button */}
+      <div className="px-4 pb-4 pt-2">
+        <DownloadButton
+          url={currentItem.url}
+          shortcode={`${shortcode}-${currentIndex + 1}`}
+          mediaType={currentItem.type}
+        />
+      </div>
+    </div>
+  );
+}
