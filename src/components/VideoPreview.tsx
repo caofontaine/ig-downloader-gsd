@@ -1,0 +1,81 @@
+"use client";
+
+import { useState } from "react";
+import { MediaItem } from "@/lib/instagram/types";
+import { DownloadButton } from "./DownloadButton";
+
+interface VideoPreviewProps {
+  item: MediaItem;
+  shortcode: string;
+}
+
+export function VideoPreview({ item, shortcode }: VideoPreviewProps) {
+  const [playing, setPlaying] = useState(false);
+
+  return (
+    <div className="overflow-hidden rounded-lg border border-zinc-200 bg-white shadow-sm">
+      {/* Video area */}
+      <div className="relative w-full bg-black">
+        {playing ? (
+          /* Playing state: show video element */
+          <video
+            src={item.url}
+            controls
+            autoPlay
+            className="w-full"
+            style={{ display: "block", maxHeight: "70vh" }}
+          />
+        ) : (
+          /* Thumbnail state: show thumbnail with play overlay */
+          <button
+            type="button"
+            onClick={() => setPlaying(true)}
+            className="relative block w-full cursor-pointer"
+            aria-label="Play video"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={item.thumbnailUrl}
+              alt="Video thumbnail"
+              className="w-full object-contain"
+              style={{ display: "block" }}
+            />
+            {/* Play icon overlay */}
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-black/60 transition-transform hover:scale-110">
+                {/* Triangle play icon */}
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="white"
+                  aria-hidden="true"
+                >
+                  <polygon points="5,3 19,12 5,21" />
+                </svg>
+              </div>
+            </div>
+          </button>
+        )}
+      </div>
+
+      {/* Metadata */}
+      <div className="px-4 pb-1 pt-3">
+        <div className="flex items-center gap-2 text-xs text-zinc-500">
+          <span className="rounded bg-zinc-100 px-2 py-0.5 font-medium text-zinc-700">
+            Video
+          </span>
+          <span>
+            {item.width} x {item.height}
+          </span>
+        </div>
+      </div>
+
+      {/* Download button */}
+      <div className="px-4 pb-4 pt-2">
+        <DownloadButton url={item.url} shortcode={shortcode} mediaType="video" />
+      </div>
+    </div>
+  );
+}

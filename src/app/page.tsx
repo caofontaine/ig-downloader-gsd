@@ -4,6 +4,7 @@ import { useInstagramPost } from "@/hooks/useInstagramPost";
 import { UrlInput } from "@/components/UrlInput";
 import { LoadingSkeleton } from "@/components/LoadingSkeleton";
 import { ErrorMessage } from "@/components/ErrorMessage";
+import { MediaPreview } from "@/components/MediaPreview";
 
 export default function Home() {
   const { post, error, loading, fetchPost } = useInstagramPost();
@@ -51,16 +52,8 @@ export default function Home() {
             {/* Error message */}
             {error && <ErrorMessage message={error} />}
 
-            {/* Post data placeholder — replaced in Plan 02 */}
-            {post && (
-              <div className="rounded-lg border border-zinc-200 bg-white p-4 text-sm text-zinc-700">
-                <p className="font-medium text-zinc-500">Media preview coming in Plan 02</p>
-                <p className="mt-1 text-xs text-zinc-400">
-                  shortcode: {post.shortcode} · type: {post.type} · items:{" "}
-                  {post.items.length}
-                </p>
-              </div>
-            )}
+            {/* Media preview */}
+            {post && <MediaPreview post={post} />}
           </div>
         )}
       </main>
