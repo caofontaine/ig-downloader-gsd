@@ -127,8 +127,10 @@ export async function extractInstagramPost(
 ): Promise<InstagramPost> {
   // Read env vars at call time — not module scope — so updates take effect
   // without a server restart (critical for rotating doc_id).
-  const DOC_ID =
-    process.env.INSTAGRAM_GRAPHQL_DOC_ID ?? "10015901848480474";
+  const DOC_ID = process.env.INSTAGRAM_GRAPHQL_DOC_ID;
+  if (!DOC_ID) {
+    throw new InstagramExtractionError("missing_config", "Extraction service is not configured.");
+  }
   const APP_ID =
     process.env.INSTAGRAM_APP_ID ?? "936619743392459";
   const LSD_TOKEN =

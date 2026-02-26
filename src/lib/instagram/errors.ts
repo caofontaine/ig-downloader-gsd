@@ -9,7 +9,8 @@ export type InstagramErrorCode =
   | "not_found"
   | "rate_limited"
   | "instagram_api_changed"
-  | "fetch_failed";
+  | "fetch_failed"
+  | "missing_config";
 
 /** Human-readable default messages for each error code. */
 const defaultMessages: Record<InstagramErrorCode, string> = {
@@ -22,6 +23,7 @@ const defaultMessages: Record<InstagramErrorCode, string> = {
   instagram_api_changed:
     "Instagram's API response format has changed. Please update the INSTAGRAM_GRAPHQL_DOC_ID environment variable.",
   fetch_failed: "Failed to fetch the Instagram post. Please try again later.",
+  missing_config: "Extraction service is not configured.",
 };
 
 /** HTTP status code mapping for each error code. */
@@ -33,6 +35,7 @@ const statusCodes: Record<InstagramErrorCode, number> = {
   rate_limited: 429,
   instagram_api_changed: 502,
   fetch_failed: 502,
+  missing_config: 503,
 };
 
 /**

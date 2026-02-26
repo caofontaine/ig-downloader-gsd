@@ -22,7 +22,9 @@ export const maxDuration = 30;
 export async function POST(req: Request): Promise<Response> {
   // Step 1: Rate limit check is the FIRST operation after IP extraction.
   const ip = extractIP(req);
-  const { allowed } = checkRateLimit(ip);
+  const limit = parseInt(process.env.RATE_LIMIT_MAX ?? "12", 10);
+  const windowMs = parseInt(process.env.RATE_LIMIT_WINDOW_MS ?? "60000", 10);
+  const { allowed } = checkRateLimit(ip, limit, windowMs);
   if (!allowed) {
     return Response.json(
       { error: "Rate limit exceeded. Please wait before trying again." },
