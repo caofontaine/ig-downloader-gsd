@@ -47,7 +47,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **INFR-01**: API is rate-limited per IP to prevent abuse
 - [x] **INFR-02**: Downloads are server-proxied with streaming (not buffered)
-- [ ] **INFR-03**: App is deployed and publicly accessible
+- [x] **INFR-03**: App is deployed and publicly accessible
 
 ## v2 Requirements
 
@@ -104,7 +104,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DSGN-04 | Phase 2 | Complete |
 | INFR-01 | Phase 1 | Complete |
 | INFR-02 | Phase 1 | Complete |
-| INFR-03 | Phase 4 | Pending |
+| INFR-03 | Phase 4 | Complete |
 
 **Coverage:**
 - v1 requirements: 24 total

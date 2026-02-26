@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-02-26T20:51:01.529Z"
+last_updated: "2026-02-26T22:01:30Z"
 progress:
-  total_phases: 3
+  total_phases: 4
   completed_phases: 3
-  total_plans: 9
-  completed_plans: 9
+  total_plans: 11
+  completed_plans: 10
 ---
 
 # Project State
@@ -18,16 +18,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-02-26)
 
 **Core value:** Users can paste any public Instagram post URL and download the media at maximum quality — quickly, reliably, and without ads or jank.
-**Current focus:** Phase 3: Polish and Differentiators — COMPLETE (all 3 plans done)
+**Current focus:** Phase 4: Hardening and Launch — Plan 01 complete
 
 ## Current Position
 
-Phase: 3 of 4 (Polish and Differentiators) — complete
-Plan: 3 of 3 in current phase (Plan 03-03 complete)
-Status: Phase 03 complete — gradient branding, dark mode, username_YYYYMMDD file naming, carousel ZIP download, all UAT-verified
-Last activity: 2026-02-26 — Plan 03-03 complete: UAT verification passed, 3 bugs fixed (timestamp derivation, ms-precision IDs, hydration warning)
+Phase: 4 of 4 (Hardening and Launch) — in progress
+Plan: 1 of 2 in current phase (Plan 04-01 complete)
+Status: Phase 04 plan 01 complete — render.yaml deployment blueprint, /api/health + /api/status endpoints, externalized INSTAGRAM_GRAPHQL_DOC_ID with 503 degradation
+Last activity: 2026-02-26 — Plan 04-01 complete: render.yaml, health/status endpoints, config externalization, 503 client handling
 
-Progress: [████████░░] 80%
+Progress: [█████████░] 90%
 
 ## Performance Metrics
 
@@ -89,6 +89,11 @@ Recent decisions affecting current work:
 - [Phase 03-02]: Filename convention: username_YYYYMMDD.ext (single), username_YYYYMMDD_N.ext (carousel item), username_YYYYMMDD_shortcode.zip (ZIP)
 - [Phase 03-03]: Timestamp derived from Instagram media ID bit manipulation when GraphQL taken_at absent — first 32 bits = seconds since epoch; divide by 1000 if millisecond-precision ID
 - [Phase 03-03]: suppressHydrationWarning on <html> element — correct Next.js pattern for pre-hydration inline scripts setting attributes React didn't render
+- [Phase 04-01]: missing_config error code maps to HTTP 503 — distinguishes service misconfiguration from upstream Instagram failures (502)
+- [Phase 04-01]: render.yaml uses sync:false for INSTAGRAM_GRAPHQL_DOC_ID — set in Render dashboard, never committed to git
+- [Phase 04-01]: plan: free in render.yaml per user decision (Render free tier)
+- [Phase 04-01]: /api/status always returns 200 — endpoint health is independent of extraction health; degraded state reported in body
+- [Phase 04-01]: Canary test in /api/status is optional — only runs when INSTAGRAM_CANARY_POST_URL is set, uses dynamic import
 
 ### Pending Todos
 
@@ -102,5 +107,5 @@ None.
 ## Session Continuity
 
 Last session: 2026-02-26
-Stopped at: Completed 03-03-PLAN.md — Phase 3 UAT verification, 3 bugs fixed (timestamp derivation, ms-precision IDs, hydration warning)
-Resume file: .planning/phases/03-polish-and-differentiators/03-03-SUMMARY.md
+Stopped at: Completed 04-01-PLAN.md — render.yaml blueprint, /api/health + /api/status endpoints, config externalization, 503 graceful degradation
+Resume file: .planning/phases/04-hardening-and-launch/04-01-SUMMARY.md
