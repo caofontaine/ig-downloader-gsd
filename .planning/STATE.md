@@ -2,13 +2,13 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: unknown
-last_updated: "2026-02-26T19:02:01.603Z"
+status: in_progress
+last_updated: "2026-02-26T21:00:00.000Z"
 progress:
-  total_phases: 2
+  total_phases: 4
   completed_phases: 2
-  total_plans: 6
-  completed_plans: 6
+  total_plans: 9
+  completed_plans: 8
 ---
 
 # Project State
@@ -18,16 +18,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-02-26)
 
 **Core value:** Users can paste any public Instagram post URL and download the media at maximum quality — quickly, reliably, and without ads or jank.
-**Current focus:** Phase 3: Polish and Differentiators — Plan 2 of 3 complete
+**Current focus:** Phase 3: Polish and Differentiators — COMPLETE (all 3 plans done)
 
 ## Current Position
 
-Phase: 3 of 4 (Polish and Differentiators) — in progress
-Plan: 2 of 3 in current phase (Plan 03-02 complete)
-Status: Plan 03-02 complete — username_timestamp file naming, DownloadAllButton with JSZip ZIP creation for carousel posts
-Last activity: 2026-02-26 — Plan 03-02 complete: descriptive filenames, Download All ZIP feature
+Phase: 3 of 4 (Polish and Differentiators) — complete
+Plan: 3 of 3 in current phase (Plan 03-03 complete)
+Status: Phase 03 complete — gradient branding, dark mode, username_YYYYMMDD file naming, carousel ZIP download, all UAT-verified
+Last activity: 2026-02-26 — Plan 03-03 complete: UAT verification passed, 3 bugs fixed (timestamp derivation, ms-precision IDs, hydration warning)
 
-Progress: [██████░░░░] 60%
+Progress: [████████░░] 80%
 
 ## Performance Metrics
 
@@ -42,11 +42,11 @@ Progress: [██████░░░░] 60%
 |-------|-------|-------|----------|
 | 01-extraction-foundation | 3 | ~8 min | ~3 min |
 | 02-core-ui-and-download-flow | 2 | ~4 min | ~2 min |
-| 03-polish-and-differentiators | 2 | ~6 min | ~3 min |
+| 03-polish-and-differentiators | 3 | ~6 min + UAT | ~3 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (3 min), 01-02 (2 min), 01-03 (~3 min code), 02-01 (2 min), 02-02 (2 min)
-- Trend: stable ~2-3 min/plan
+- Last 5 plans: 01-03 (~3 min code), 02-01 (2 min), 02-02 (2 min), 03-01 (2 min), 03-02 (4 min), 03-03 (~15 min fixes + UAT)
+- Trend: stable ~2-4 min/plan code execution
 
 *Updated after each plan completion*
 
@@ -87,6 +87,8 @@ Recent decisions affecting current work:
 - [Phase 03-02]: Filename utilities extracted to src/lib/download-utils.ts — shared by DownloadButton and DownloadAllButton
 - [Phase 03-02]: DownloadAllButton uses outlined style (var(--surface)/var(--border)) to contrast with solid DownloadButton
 - [Phase 03-02]: Filename convention: username_YYYYMMDD.ext (single), username_YYYYMMDD_N.ext (carousel item), username_YYYYMMDD_shortcode.zip (ZIP)
+- [Phase 03-03]: Timestamp derived from Instagram media ID bit manipulation when GraphQL taken_at absent — first 32 bits = seconds since epoch; divide by 1000 if millisecond-precision ID
+- [Phase 03-03]: suppressHydrationWarning on <html> element — correct Next.js pattern for pre-hydration inline scripts setting attributes React didn't render
 
 ### Pending Todos
 
@@ -100,5 +102,5 @@ None.
 ## Session Continuity
 
 Last session: 2026-02-26
-Stopped at: Completed 03-02-PLAN.md — descriptive file naming (username_YYYYMMDD), DownloadAllButton with JSZip ZIP download for carousels
-Resume file: .planning/phases/03-polish-and-differentiators/03-02-SUMMARY.md
+Stopped at: Completed 03-03-PLAN.md — Phase 3 UAT verification, 3 bugs fixed (timestamp derivation, ms-precision IDs, hydration warning)
+Resume file: .planning/phases/03-polish-and-differentiators/03-03-SUMMARY.md

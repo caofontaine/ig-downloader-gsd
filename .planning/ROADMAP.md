@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Extraction Foundation** - Prove Instagram media extraction works with rate limiting and streaming proxy before building any UI (completed 2026-02-25)
 - [ ] **Phase 2: Core UI and Download Flow** - Build the complete user-facing flow: URL input, media preview, download proxy, and error handling
-- [ ] **Phase 3: Polish and Differentiators** - Add dark mode, Instagram branding, ZIP carousel download, and file naming
+- [x] **Phase 3: Polish and Differentiators** - Add dark mode, Instagram branding, ZIP carousel download, and file naming (completed 2026-02-26)
 - [ ] **Phase 4: Hardening and Launch** - Health monitoring, end-to-end validation, and public deployment
 
 ## Phase Details
@@ -84,5 +84,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Extraction Foundation | 3/3 | Complete   | 2026-02-26 |
 | 2. Core UI and Download Flow | 2/3 | In Progress|  |
-| 3. Polish and Differentiators | 1/3 | In Progress|  |
+| 3. Polish and Differentiators | 3/3 | Complete   | 2026-02-26 |
 | 4. Hardening and Launch | 0/TBD | Not started | - |
