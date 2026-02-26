@@ -7,9 +7,11 @@ import { DownloadButton } from "./DownloadButton";
 interface CarouselProps {
   items: MediaItem[];
   shortcode: string;
+  username: string;
+  timestamp: number | null;
 }
 
-export function Carousel({ items, shortcode }: CarouselProps) {
+export function Carousel({ items, shortcode, username, timestamp }: CarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [playingIndex, setPlayingIndex] = useState<number | null>(null);
 
@@ -199,11 +201,14 @@ export function Carousel({ items, shortcode }: CarouselProps) {
       </div>
 
       {/* Per-item download button */}
-      <div className="px-4 pb-4 pt-2">
+      <div className="px-4 pb-2 pt-2">
         <DownloadButton
           url={currentItem.url}
-          shortcode={`${shortcode}-${currentIndex + 1}`}
+          shortcode={shortcode}
+          username={username}
+          timestamp={timestamp}
           mediaType={currentItem.type}
+          itemIndex={currentIndex + 1}
         />
       </div>
     </div>

@@ -1,20 +1,35 @@
 "use client";
 
+import { buildFilename } from "@/lib/download-utils";
+
 interface DownloadButtonProps {
   url: string;
   shortcode: string;
+  username: string;
+  timestamp: number | null;
   mediaType: "image" | "video";
+  itemIndex?: number; // For carousel items (1-based)
 }
 
-export function DownloadButton({ url, shortcode, mediaType }: DownloadButtonProps) {
+export function DownloadButton({
+  url,
+  shortcode,
+  username,
+  timestamp,
+  mediaType,
+  itemIndex,
+}: DownloadButtonProps) {
   const ext = mediaType === "video" ? "mp4" : "jpg";
   const label = mediaType === "video" ? "Download Video" : "Download Photo";
 
   function handleDownload() {
-    const downloadUrl = `/api/download?url=${encodeURIComponent(url)}&shortcode=${shortcode}&ext=${ext}`;
+    const filename = buildFilename(username, timestamp, shortcode, ext, itemIndex);
+    // Remove the .ext suffix — /api/download adds it back via the ext param
+    const filenameWithoutExt = filename.slice(0, -(ext.length + 1));
+    const downloadUrl = `/api/download?url=${encodeURIComponent(url)}&shortcode=${encodeURIComponent(filenameWithoutExt)}&ext=${ext}`;
     const a = document.createElement("a");
     a.href = downloadUrl;
-    a.download = `${shortcode}.${ext}`;
+    a.download = filename;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -24,7 +39,11 @@ export function DownloadButton({ url, shortcode, mediaType }: DownloadButtonProp
     <button
       type="button"
       onClick={handleDownload}
-      className="flex w-full items-center justify-center gap-2 rounded-lg bg-zinc-900 px-4 py-3 text-sm font-medium text-white shadow-sm transition-colors hover:bg-zinc-700 active:scale-95"
+      className="flex w-full items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-medium shadow-sm transition-colors active:scale-95"
+      style={{
+        backgroundColor: "var(--foreground)",
+        color: "var(--background)",
+      }}
       aria-label={label}
     >
       {/* Arrow-down SVG icon */}

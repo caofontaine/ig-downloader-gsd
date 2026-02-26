@@ -7,9 +7,11 @@ import { DownloadButton } from "./DownloadButton";
 interface VideoPreviewProps {
   item: MediaItem;
   shortcode: string;
+  username: string;
+  timestamp: number | null;
 }
 
-export function VideoPreview({ item, shortcode }: VideoPreviewProps) {
+export function VideoPreview({ item, shortcode, username, timestamp }: VideoPreviewProps) {
   const [playing, setPlaying] = useState(false);
 
   return (
@@ -86,7 +88,13 @@ export function VideoPreview({ item, shortcode }: VideoPreviewProps) {
 
       {/* Download button */}
       <div className="px-4 pb-4 pt-2">
-        <DownloadButton url={item.url} shortcode={shortcode} mediaType="video" />
+        <DownloadButton
+          url={item.url}
+          shortcode={shortcode}
+          username={username}
+          timestamp={timestamp}
+          mediaType="video"
+        />
       </div>
     </div>
   );

@@ -6,9 +6,11 @@ import { DownloadButton } from "./DownloadButton";
 interface PhotoPreviewProps {
   item: MediaItem;
   shortcode: string;
+  username: string;
+  timestamp: number | null;
 }
 
-export function PhotoPreview({ item, shortcode }: PhotoPreviewProps) {
+export function PhotoPreview({ item, shortcode, username, timestamp }: PhotoPreviewProps) {
   return (
     <div
       className="overflow-hidden rounded-lg border shadow-sm"
@@ -46,7 +48,13 @@ export function PhotoPreview({ item, shortcode }: PhotoPreviewProps) {
 
       {/* Download button */}
       <div className="px-4 pb-4 pt-2">
-        <DownloadButton url={item.url} shortcode={shortcode} mediaType="image" />
+        <DownloadButton
+          url={item.url}
+          shortcode={shortcode}
+          username={username}
+          timestamp={timestamp}
+          mediaType="image"
+        />
       </div>
     </div>
   );

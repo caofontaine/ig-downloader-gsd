@@ -19,15 +19,30 @@ export function MediaPreview({ post }: MediaPreviewProps) {
 
       {/* Media content routed by type */}
       {post.type === "image" && (
-        <PhotoPreview item={post.items[0]} shortcode={post.shortcode} />
+        <PhotoPreview
+          item={post.items[0]}
+          shortcode={post.shortcode}
+          username={post.username}
+          timestamp={post.timestamp}
+        />
       )}
 
       {post.type === "video" && (
-        <VideoPreview item={post.items[0]} shortcode={post.shortcode} />
+        <VideoPreview
+          item={post.items[0]}
+          shortcode={post.shortcode}
+          username={post.username}
+          timestamp={post.timestamp}
+        />
       )}
 
       {post.type === "carousel" && (
-        <Carousel items={post.items} shortcode={post.shortcode} />
+        <Carousel
+          items={post.items}
+          shortcode={post.shortcode}
+          username={post.username}
+          timestamp={post.timestamp}
+        />
       )}
     </div>
   );
