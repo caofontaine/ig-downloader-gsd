@@ -29,6 +29,7 @@ function mapHttpErrorToMessage(status: number, body: string): string {
     }
     return "Please enter a valid Instagram post URL.";
   }
+  if (status === 503) return "Service configuration issue — please refresh or try again later.";
   return "Something went wrong. Please try again.";
 }
 

@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: ig-downloader
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: INSTAGRAM_GRAPHQL_DOC_ID
+        sync: false
+      - key: INSTAGRAM_CANARY_POST_URL
+        sync: false
+      - key: RATE_LIMIT_MAX
+        value: "12"
+      - key: RATE_LIMIT_WINDOW_MS
+        value: "60000"
