@@ -9,10 +9,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Input
 
-- [ ] **INPT-01**: User can paste an Instagram post URL and initiate fetch
-- [ ] **INPT-02**: User can press Enter key to initiate fetching
-- [ ] **INPT-03**: App validates Instagram URL format client-side before server request
-- [ ] **INPT-04**: App supports post, video, Reels, and carousel URL formats
+- [x] **INPT-01**: User can paste an Instagram post URL and initiate fetch
+- [x] **INPT-02**: User can press Enter key to initiate fetching
+- [x] **INPT-03**: App validates Instagram URL format client-side before server request
+- [x] **INPT-04**: App supports post, video, Reels, and carousel URL formats
 
 ### Preview
 
@@ -31,16 +31,16 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Error Handling
 
-- [ ] **ERRH-01**: App shows clear message for invalid/malformed URLs
-- [ ] **ERRH-02**: App shows clear message when post is private
-- [ ] **ERRH-03**: App shows clear message when post is not found
-- [ ] **ERRH-04**: App shows clear message when rate limit is exceeded
+- [x] **ERRH-01**: App shows clear message for invalid/malformed URLs
+- [x] **ERRH-02**: App shows clear message when post is private
+- [x] **ERRH-03**: App shows clear message when post is not found
+- [x] **ERRH-04**: App shows clear message when rate limit is exceeded
 
 ### Design
 
 - [ ] **DSGN-01**: App uses Instagram-inspired gradient branding (pinks/purples/oranges)
 - [ ] **DSGN-02**: App supports dark mode with theme toggle
-- [ ] **DSGN-03**: UI is clean and ad-free with minimal layout (input + button + results)
+- [x] **DSGN-03**: UI is clean and ad-free with minimal layout (input + button + results)
 - [ ] **DSGN-04**: App is mobile-responsive
 
 ### Infrastructure
@@ -81,10 +81,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| INPT-01 | Phase 2 | Pending |
-| INPT-02 | Phase 2 | Pending |
-| INPT-03 | Phase 2 | Pending |
-| INPT-04 | Phase 2 | Pending |
+| INPT-01 | Phase 2 | Complete |
+| INPT-02 | Phase 2 | Complete |
+| INPT-03 | Phase 2 | Complete |
+| INPT-04 | Phase 2 | Complete |
 | PREV-01 | Phase 2 | Pending |
 | PREV-02 | Phase 2 | Pending |
 | PREV-03 | Phase 2 | Pending |
@@ -94,13 +94,13 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DWNL-04 | Phase 3 | Pending |
 | DWNL-05 | Phase 3 | Pending |
 | DWNL-06 | Phase 3 | Pending |
-| ERRH-01 | Phase 2 | Pending |
-| ERRH-02 | Phase 2 | Pending |
-| ERRH-03 | Phase 2 | Pending |
-| ERRH-04 | Phase 2 | Pending |
+| ERRH-01 | Phase 2 | Complete |
+| ERRH-02 | Phase 2 | Complete |
+| ERRH-03 | Phase 2 | Complete |
+| ERRH-04 | Phase 2 | Complete |
 | DSGN-01 | Phase 3 | Pending |
 | DSGN-02 | Phase 3 | Pending |
-| DSGN-03 | Phase 2 | Pending |
+| DSGN-03 | Phase 2 | Complete |
 | DSGN-04 | Phase 2 | Pending |
 | INFR-01 | Phase 1 | Complete |
 | INFR-02 | Phase 1 | Complete |
