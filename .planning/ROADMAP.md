@@ -70,7 +70,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Requirements**: INFR-03
 **Success Criteria** (what must be TRUE):
   1. The app is live at a public URL, accessible to anyone without a login
-  2. An automated health check runs on a schedule against a known-good public post URL and alerts when extraction silently breaks
+  2. Render's built-in health check monitors app liveness, and a manual `/api/status` endpoint lets operators verify extraction config and optionally test against a canary post
   3. All four URL format types (post, video, Reels, carousel) have been manually verified end-to-end on the production deployment
   4. The `doc_id` and other volatile extraction config values are stored in environment variables — updating them requires no code deploy, only an env var change
 **Plans**: 2 plans
